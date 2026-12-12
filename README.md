@@ -34,7 +34,7 @@ Last updated: 2026-12-12 14:42 UTC
 
 ## 📝 Summary
 
-Electrical engineering senior at NYU Tandon, graduating May 2027. Founding Partner and Chief Product Officer at Zergware, where I took DMS (Drone Management Software), a UAS compliance and operations platform, from 0 to 1, concept to live beta in under 10 months. I build across product, frontend, embedded systems, and customer-facing engineering, and I care about shipping things real operators actually use.
+Electrical engineering senior at NYU Tandon, graduating May 2027. Founding Partner, Chief Product Officer (CPO) at Zergware, where I took DMS (Drone Management Software), a UAS compliance and operations platform, from 0 to 1, concept to live beta in under 10 months. I build across product, frontend, embedded systems, and customer-facing engineering, and I care about shipping things real operators actually use.
 
 ---
 
@@ -63,7 +63,7 @@ Electrical engineering senior at NYU Tandon, graduating May 2027. Founding Partn
 
 ## 💼 Experience
 
-**Founding Partner and Chief Product Officer** | Zergware, New York, NY  
+**Founding Partner, Chief Product Officer (CPO)** | Zergware, New York, NY  
 _May 2026 - Present_  
 - Took DMS (Drone Management Software), a UAS compliance and operations platform, from 0 to 1, concept to live beta in under 10 months; turned operator feedback into product priorities and 40+ requirements, built a sales pipeline of 25+ prospects, shipped frontend features and coordinated frontend integration, and ran day-to-day cross-functional execution across engineering, product, customer demos, partner onboarding, and investor outreach.
 - Grew the beta program to three active design partners with four more onboarding, including FDNY, Ohio Department of Transportation, and Apollo Drone Services, through 100+ operator interviews that shaped requirements and product priorities; held evaluation talks with the US Department of Interior and Rocky Mountain College Flight School.
