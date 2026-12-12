@@ -104,7 +104,7 @@ _Feb - Aug 2024_
 
 ## 🚀 Technical Projects
 
-**Drone Autonomy Software** | Autonomy Generation Platform, New York, NY  
+[**Drone Autonomy Software**](https://droneautonomysoftware.vercel.app/) | Autonomy Generation Platform, New York, NY  
 _Feb - May 2026_  
 - Cut drone autonomy setup from days to hours by architecting a manufacturer-agnostic configuration MVP translating airframe specifications and mission requirements into flight-controller parameters, ROS 2/MAVROS configurations, and docs.
 - Enabled end-to-end testing by coordinating ArduPilot SITL, Docker, and MAVLink telemetry integration; developed generation and validation architecture using deterministic constraints, 100+ ArduPilot/PX4 parameter definitions, and 24+ hardware compatibility entries.
@@ -113,15 +113,15 @@ _Feb - May 2026_
 _2026_  
 - Shipped Sparky, a live AI coding workspace for beginners that turns a project idea into a step-by-step build plan, pairs each user with an AI tutor offering Hint, Explain, and Solution modes tailored to Beginner, Intermediate, and Advanced levels, and visualizes live request flow so users see exactly what the server does with their code; features Clerk authentication, shareable workspaces via invite links, and AI-generated project plans.
 
-**ConcretePOA** | Power-of-Attorney Document Evaluator, New York, NY  
+[**ConcretePOA**](https://concrete-poa.vercel.app/) | Power-of-Attorney Document Evaluator, New York, NY  
 _Mar - Jun 2026_  
 - Cut Power of Attorney review from hours to minutes by building the document-parsing and AI workflow that turns uploads into structured findings, flags bank-specific rejection risks and missing authority language, and produces evidence-backed remediation guidance against jurisdiction-specific rules.
 
-**MoneySimp** | Personal Finance Tracker (React, Firebase, Genkit), New York, NY  
+[**MoneySimp**](https://moneysimp.vercel.app/) | Personal Finance Tracker (React, Firebase, Genkit), New York, NY  
 _May - Sep 2025_  
 - Gave users real-time spending analysis and personalized insights by building a budgeting tool with 15+ expense categories, OCR-based bill parsing, AI-driven financial tips, and a live charts dashboard.
 
-**AcceleroMasterLock** | Gesture-Based Decryption System, New York, NY  
+[**AcceleroMasterLock**](https://drive.google.com/drive/folders/1CROZVKIYxGmYGPZKncpSNxCwLwCU_u1P?usp=sharing) | Gesture-Based Decryption System, New York, NY  
 _Apr - May 2026_  
 - Co-developed a gesture-based unlocking system in a three-person team using C++/PlatformIO on an ATmega32U4 Circuit Playground Classic; integrated SPI accelerometer acquisition and button-controlled recording of three 50-sample, three-axis gesture templates.
 - Demonstrated successful three-gesture unlocking on hardware by integrating cosine-similarity matching (0.85 threshold), record/verify/relock states, and NeoPixel/audio feedback.
@@ -149,7 +149,7 @@ _Sep - Oct 2026_
 
 ## 📚 Publications
 
-- **PharmaNOW** | The Pattern Behind FDA Warning Letters: What Startups & CDMOs Often Miss (Aug - Sep 2025)
+- [**PharmaNOW** | The Pattern Behind FDA Warning Letters: What Startups & CDMOs Often Miss (Aug - Sep 2025)](https://www.pharmanow.live/regulatory-landscape/fda-warning-letters-pharma-compliance)
 - [**Path to Nobel** | Chapter 5 (Sep 2022 - Feb 2023)](https://drive.google.com/file/d/1mW6Iw8DeUSXaa8mtEVhtn9Mi1e3OdH9t/view?usp=sharing), also available at Amazon.com
 - [**Generating Renaissance Art with Computer Vision** (Roboflow Blog, Nov - Dec 2020)](https://blog.roboflow.com/gan-generating-art-computer-vision/)
 
