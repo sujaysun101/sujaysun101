@@ -25,9 +25,9 @@
 
 <!-- YEARLY_CONTRIBUTIONS_START -->
 ### 🗓 Yearly Contribution Snapshot
-2026 (YTD): 262 total contributions (Commits: 156 | PRs: 42 | Issues: 29 | Reviews: 0)
-2025 (Full Year): 144 total contributions (Commits: 119 | PRs: 6 | Issues: 0 | Reviews: 0)
-Last updated: 2026-12-14 13:54 UTC
+2026 (YTD): 270 total contributions (Commits: 156 | PRs: 50 | Issues: 29 | Reviews: 0)
+2025 (Full Year): 136 total contributions (Commits: 113 | PRs: 6 | Issues: 0 | Reviews: 0)
+Last updated: 2026-12-15 19:27 UTC
 <!-- YEARLY_CONTRIBUTIONS_END -->
 
 ---
