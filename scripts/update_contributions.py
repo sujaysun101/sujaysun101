@@ -1,17 +1,12 @@
-import os, sys, re, datetime, requests
-from dateutil import tz  # reserved for future timezone formatting
+import datetime
+import os
+import re
+import sys
 
-GH_TOKEN = os.environ.get("GH_TOKEN")
-GH_USER  = os.environ.get("GH_USER")
-
-if not GH_TOKEN or not GH_USER:
-    print("Missing GH_TOKEN or GH_USER env vars.", file=sys.stderr)
-    sys.exit(1)
-
-CURRENT_YEAR = datetime.datetime.utcnow().year
-TARGET_YEARS = [CURRENT_YEAR, CURRENT_YEAR - 1]
+import requests
 
 GRAPHQL_URL = "https://api.github.com/graphql"
+REQUEST_TIMEOUT_SECONDS = 15
 
 QUERY = """
 query($login:String!, $from:DateTime!, $to:DateTime!) {
@@ -28,24 +23,36 @@ query($login:String!, $from:DateTime!, $to:DateTime!) {
 }
 """
 
-def fetch_year_stats(year: int):
-    start = datetime.datetime(year,1,1,0,0,0)
-    end   = datetime.datetime(year+1,1,1,0,0,0) - datetime.timedelta(seconds=1)
+
+def fetch_year_stats(year: int, gh_user: str, gh_token: str, timeout: int = REQUEST_TIMEOUT_SECONDS) -> dict:
+    """Fetch yearly GitHub contribution statistics via GraphQL."""
+    start = datetime.datetime(year, 1, 1, 0, 0, 0, tzinfo=datetime.timezone.utc)
+    end = datetime.datetime(year + 1, 1, 1, 0, 0, 0, tzinfo=datetime.timezone.utc) - datetime.timedelta(seconds=1)
     payload = {
         "query": QUERY,
         "variables": {
-            "login": GH_USER,
-            "from": start.isoformat() + "Z",
-            "to":   end.isoformat() + "Z"
-        }
+            "login": gh_user,
+            "from": start.isoformat().replace("+00:00", "Z"),
+            "to": end.isoformat().replace("+00:00", "Z"),
+        },
     }
-    r = requests.post(GRAPHQL_URL, json=payload, headers={"Authorization": f"Bearer {GH_TOKEN}"})
-    if r.status_code != 200:
-        raise RuntimeError(f"GraphQL error {r.status_code}: {r.text}")
-    data = r.json()
+    response = requests.post(
+        GRAPHQL_URL,
+        json=payload,
+        headers={"Authorization": f"Bearer {gh_token}"},
+        timeout=timeout,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(f"GraphQL error {response.status_code}: {response.text}")
+    data = response.json()
     if "errors" in data:
         raise RuntimeError(f"GraphQL returned errors: {data['errors']}")
-    cc = data["data"]["user"]["contributionsCollection"]
+
+    user_data = (data.get("data") or {}).get("user")
+    if not user_data or not user_data.get("contributionsCollection"):
+        raise RuntimeError(f"Missing contributionsCollection for user '{gh_user}' in year {year}")
+
+    cc = user_data["contributionsCollection"]
     return {
         "year": year,
         "total_contributions": cc["contributionCalendar"]["totalContributions"],
@@ -56,44 +63,60 @@ def fetch_year_stats(year: int):
         "repos": cc["totalRepositoryContributions"],
     }
 
-def format_line(stats, ytd=False):
+
+def format_line(stats: dict, ytd: bool = False) -> str:
+    """Format a single yearly contribution summary line."""
     label = f"{stats['year']} ({'YTD' if ytd else 'Full Year'})"
-    return (f"{label}: {stats['total_contributions']} total contributions "
-            f"(Commits: {stats['commits']} | PRs: {stats['prs']} | Issues: {stats['issues']} | Reviews: {stats['reviews']})")
+    return (
+        f"{label}: {stats['total_contributions']} total contributions "
+        f"(Commits: {stats['commits']} | PRs: {stats['prs']} | Issues: {stats['issues']} | Reviews: {stats['reviews']})"
+    )
 
-def main():
-    year_stats = {y: fetch_year_stats(y) for y in TARGET_YEARS}
 
-    current_stats = year_stats[CURRENT_YEAR]
-    last_year_stats = year_stats[CURRENT_YEAR - 1]
-
-    current_line = format_line(current_stats, ytd=True)
-    last_year_line = format_line(last_year_stats, ytd=False)
-
-    updated_at = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
-
+def update_readme_text(readme: str, current_stats: dict, last_year_stats: dict, updated_at: str) -> str:
+    """Replace the YEARLY_CONTRIBUTIONS marker block in README content."""
     block = [
-        "### 🗓 Yearly Contribution Snapshot",
-        current_line,
-        last_year_line,
+        "### \U0001f5d3 Yearly Contribution Snapshot",
+        format_line(current_stats, ytd=True),
+        format_line(last_year_stats, ytd=False),
         f"Last updated: {updated_at}",
     ]
     replacement = "\n".join(block)
 
-    with open("README.md", "r", encoding="utf-8") as f:
-        readme = f.read()
-
     pattern = r"(<!-- YEARLY_CONTRIBUTIONS_START -->)(.*?)(<!-- YEARLY_CONTRIBUTIONS_END -->)"
     if not re.search(pattern, readme, flags=re.DOTALL):
-        print("Markers not found in README.md", file=sys.stderr)
-        sys.exit(1)
+        raise ValueError("Markers not found in README.md")
 
-    new_readme = re.sub(
+    return re.sub(
         pattern,
         f"<!-- YEARLY_CONTRIBUTIONS_START -->\n{replacement}\n<!-- YEARLY_CONTRIBUTIONS_END -->",
         readme,
         flags=re.DOTALL,
     )
+
+
+def main() -> None:
+    gh_token = os.environ.get("GH_TOKEN")
+    gh_user = os.environ.get("GH_USER")
+
+    if not gh_token or not gh_user:
+        print("Missing GH_TOKEN or GH_USER env vars.", file=sys.stderr)
+        sys.exit(1)
+
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    current_year = now_utc.year
+    current_stats = fetch_year_stats(current_year, gh_user, gh_token)
+    last_year_stats = fetch_year_stats(current_year - 1, gh_user, gh_token)
+    updated_at = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+
+    with open("README.md", "r", encoding="utf-8") as f:
+        readme = f.read()
+
+    try:
+        new_readme = update_readme_text(readme, current_stats, last_year_stats, updated_at)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)
 
     if new_readme != readme:
         with open("README.md", "w", encoding="utf-8") as f:
@@ -101,6 +124,7 @@ def main():
         print("README.md updated.")
     else:
         print("No change detected.")
+
 
 if __name__ == "__main__":
     main()

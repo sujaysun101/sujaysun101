@@ -20,7 +20,7 @@
 </p>
 
 <p align="left">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=sujaysun101&theme=redical&radius=8" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=sujaysun101&theme=radical&radius=8" />
 </p>
 
 <!-- YEARLY_CONTRIBUTIONS_START -->
